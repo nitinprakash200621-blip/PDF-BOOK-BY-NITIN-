@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Lora', 'Noto Sans Devanagari', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --desk-bg: #EAE6DF;
+    --surface: #F9F8F5;
+    --surface-elevated: #FFFFFF;
+    --border-hairline: rgba(24, 24, 27, 0.1);
+    --ink: #1C1B19;
+    --ink-muted: #5C5953;
+    --accent: #1B5E5A;
+    --accent-hover: #144946;
+    --accent-soft: rgba(27, 94, 90, 0.1);
+  }
+
+  .dark {
+    --desk-bg: #14161A;
+    --surface: #1B1E24;
+    --surface-elevated: #23272F;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --ink: #F2F1EC;
+    --ink-muted: #A1A09A;
+    --accent: #4BA8A1;
+    --accent-hover: #5DBBB4;
+    --accent-soft: rgba(75, 168, 161, 0.16);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--desk-bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-book {
+  font-family: var(--font-serif);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D Flipbook Stage */
+.book-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+}
+
+.book-3d-shell {
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.book-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: visible;
+}
+
+.book-leaf-front,
+.book-leaf-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.book-leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle realistic binding gutter crease */
+.spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(28, 22, 16, 0.18) 0%,
+    rgba(28, 22, 16, 0.07) 4%,
+    rgba(28, 22, 16, 0.015) 11%,
+    rgba(255, 255, 255, 0) 18%
+  );
+}
+
+.spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(28, 22, 16, 0.18) 0%,
+    rgba(28, 22, 16, 0.07) 4%,
+    rgba(28, 22, 16, 0.015) 11%,
+    rgba(255, 255, 255, 0) 18%
+  );
+}
+
+.dark .spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.2) 5%,
+    rgba(0, 0, 0, 0.04) 12%,
+    rgba(0, 0, 0, 0) 20%
+  );
+}
+
+.dark .spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.2) 5%,
+    rgba(0, 0, 0, 0.04) 12%,
+    rgba(0, 0, 0, 0) 20%
+  );
+}
+
+/* Paper thickness edges */
+.paper-stack-left {
+  box-shadow:
+    -1px 0 0 #d9d3c7,
+    -3px 1px 0 #ebe6dc,
+    -4px 1px 0 #d2cbc0,
+    -6px 2px 0 #e6e0d5,
+    -7px 2px 0 #ccc4b8,
+    -14px 18px 34px rgba(20, 16, 12, 0.18);
+}
+
+.paper-stack-right {
+  box-shadow:
+    1px 0 0 #d9d3c7,
+    3px 1px 0 #ebe6dc,
+    4px 1px 0 #d2cbc0,
+    6px 2px 0 #e6e0d5,
+    7px 2px 0 #ccc4b8,
+    14px 18px 34px rgba(20, 16, 12, 0.18);
+}
+
+.paper-stack-single {
+  box-shadow:
+    2px 0 0 #d9d3c7,
+    4px 2px 0 #ebe6dc,
+    5px 2px 0 #d2cbc0,
+    7px 4px 0 #e6e0d5,
+    0 20px 44px rgba(20, 16, 12, 0.18),
+    0 4px 12px rgba(20, 16, 12, 0.08);
+}
+
+.dark .paper-stack-left {
+  box-shadow:
+    -1px 0 0 #262930,
+    -3px 1px 0 #1b1d23,
+    -4px 1px 0 #2d313a,
+    -6px 2px 0 #181a20,
+    -14px 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+.dark .paper-stack-right {
+  box-shadow:
+    1px 0 0 #262930,
+    3px 1px 0 #1b1d23,
+    4px 1px 0 #2d313a,
+    6px 2px 0 #181a20,
+    14px 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+.dark .paper-stack-single {
+  box-shadow:
+    2px 0 0 #262930,
+    4px 2px 0 #1b1d23,
+    6px 4px 0 #2d313a,
+    0 22px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* Custom sleek sliders */
+input[type='range'].reader-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(28, 27, 25, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+.dark input[type='range'].reader-slider {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type='range'].reader-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--surface-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].reader-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].reader-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--surface-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle paper flip corner curl hint */
+.corner-cue {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Thin custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 116, 108, 0.3);
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 116, 108, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "FolioVoice",
+  "description": "Windows-ready PDF flipbook reader with realistic 3D page turns, 1-page and 2-page book views, and customizable voice narration with speed controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
